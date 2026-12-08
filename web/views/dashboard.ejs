@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+<main class="container">
+  <section class="greeting">
+    <h1>Halo, <%= user.username %> 👋</h1>
+    <p class="muted">Ini daftar tugasmu. Tambahkan, centang yang sudah selesai, atau hapus yang tidak perlu.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat card">
+      <span class="stat-num"><%= stats.total %></span>
+      <span class="stat-label">Total tugas</span>
+    </div>
+    <div class="stat card">
+      <span class="stat-num stat-done"><%= stats.done %></span>
+      <span class="stat-label">Selesai</span>
+    </div>
+    <div class="stat card">
+      <span class="stat-num stat-pending"><%= stats.pending %></span>
+      <span class="stat-label">Belum selesai</span>
+    </div>
+  </section>
+
+  <%- include('partials/flash') %>
+
+  <section class="card">
+    <form action="/todos" method="POST" class="add-form">
+      <input type="text" name="title" maxlength="200" placeholder="Tulis tugas baru, misalnya: Kerjakan kuis Docker" required>
+      <button type="submit" class="btn btn-primary">Tambah</button>
+    </form>
+
+    <% if (todos.length === 0) { %>
+      <div class="empty">
+        <div class="empty-icon">📝</div>
+        <p>Belum ada tugas. Yuk tambahkan tugas pertamamu!</p>
+      </div>
+    <% } else { %>
+      <ul class="todo-list">
+        <% todos.forEach(function (todo) { %>
+          <li class="todo <%= todo.is_done ? 'is-done' : '' %>">
+            <form action="/todos/<%= todo.id %>/toggle" method="POST">
+              <button type="submit" class="check" title="<%= todo.is_done ? 'Tandai belum selesai' : 'Tandai selesai' %>">
+                <%= todo.is_done ? '✓' : '' %>
+              </button>
+            </form>
+            <div class="todo-body">
+              <span class="todo-title"><%= todo.title %></span>
+              <span class="todo-date">Dibuat <%= new Date(todo.created_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }) %></span>
+            </div>
+            <form action="/todos/<%= todo.id %>/delete" method="POST">
+              <button type="submit" class="btn btn-danger-ghost" title="Hapus tugas">Hapus</button>
+            </form>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+</main>
+<%- include('partials/footer') %>

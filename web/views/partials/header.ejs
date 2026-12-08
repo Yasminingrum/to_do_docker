@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> · Catatanku</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="<%= user ? 'app' : 'auth' %>">
+<% if (user) { %>
+  <header class="navbar">
+    <a href="/dashboard" class="brand">
+      <span class="brand-icon">✓</span> Catatanku
+    </a>
+    <div class="nav-right">
+      <span class="nav-user">
+        <span class="avatar"><%= user.username.charAt(0).toUpperCase() %></span>
+        <%= user.username %>
+      </span>
+      <form action="/logout" method="POST">
+        <button type="submit" class="btn btn-ghost">Logout</button>
+      </form>
+    </div>
+  </header>
+<% } %>

@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<main class="auth-wrap">
+  <div class="card auth-card">
+    <div class="auth-logo">✓</div>
+    <h1>Buat akun</h1>
+    <p class="muted">Daftar untuk mulai mencatat tugasmu di Catatanku.</p>
+
+    <%- include('partials/flash') %>
+
+    <form action="/register" method="POST" class="form">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" value="<%= form.username || '' %>"
+             placeholder="contoh: ningrum" autocomplete="username" required autofocus>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password"
+             placeholder="Minimal 6 karakter" autocomplete="new-password" required>
+
+      <label for="confirm_password">Confirm password</label>
+      <input type="password" id="confirm_password" name="confirm_password"
+             placeholder="Ulangi password" autocomplete="new-password" required>
+
+      <button type="submit" class="btn btn-primary btn-block">Daftar</button>
+    </form>
+
+    <p class="auth-switch">Sudah punya akun? <a href="/login">Masuk di sini</a></p>
+  </div>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,16 @@
+{
+  "name": "catatanku",
+  "version": "1.0.0",
+  "description": "Aplikasi to-do list sederhana untuk tugas AFL-2 Microservice",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-session": "^2.1.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

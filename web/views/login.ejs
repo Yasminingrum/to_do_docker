@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<main class="auth-wrap">
+  <div class="card auth-card">
+    <div class="auth-logo">✓</div>
+    <h1>Selamat datang</h1>
+    <p class="muted">Masuk untuk melihat daftar tugasmu.</p>
+
+    <%- include('partials/flash') %>
+
+    <form action="/login" method="POST" class="form">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" value="<%= form.username || '' %>"
+             autocomplete="username" required autofocus>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password"
+             autocomplete="current-password" required>
+
+      <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+    </form>
+
+    <p class="auth-switch">Belum punya akun? <a href="/register">Daftar sekarang</a></p>
+  </div>
+</main>
+<%- include('partials/footer') %>
