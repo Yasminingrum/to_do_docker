@@ -2,6 +2,8 @@
 # Jalankan: docker compose up --build -d
 # Buka:     http://localhost:8080
 
+name: afl2-microservice
+
 # Konfigurasi bersama untuk web1 dan web2 (keduanya dari image yang sama)
 x-web: &web
   build: ./web
